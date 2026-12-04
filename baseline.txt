@@ -1,0 +1,171 @@
+
+== 1. Known files from this infection ==
+[ok] none of the known dropped files remain
+
+== 2. Running processes ==
+[ok] no known malware processes
+[CHECK] processes running from home/temp dirs (review each):
+ 2993 /Users/kendallreid/Library/Caches/webai/qdrant-v1/qdrant --disable-telemetry
+ 3088 /Users/kendallreid/.webai/envs/tool-orchestration/bin/python3 -m tool_orchestration_core
+34935 /Users/kendallreid/.codex/plugins/cache/openai-bundled/chrome/latest/extension-host/macos/arm64/ChatGPT for Chrome chrome-extension://hehggadaopoacecdllhhajmbjkdcmajg/
+[ok] no osascript / pipe-to-shell running
+
+== 3. Launch persistence (everything not signed by Apple) ==
+  com.kreid.security-scan.plist -> /bin/zsh [macOS Software Signing]
+  com.adobe.ARMDCHelper.cc24aef4a1b90ed56a725c38014c95072f92651fb65e1bf9c8e43c37a23d420d.plist -> /Library/Application Support/Adobe/ARMDC/Application/Acrobat Update Helper.app/Contents/MacOS/Acrobat Update Helper [Developer ID Application: Adobe Inc. (JQ525L2MZD)]
+  com.adobe.AdobeCreativeCloud.plist -> /Applications/Utilities/Adobe Creative Cloud/ACC/Creative Cloud.app/Contents/MacOS/Creative Cloud [Developer ID Application: Adobe Inc. (JQ525L2MZD)]
+  com.adobe.AdobeDesktopService.plist -> /Library/Application Support/Adobe/Adobe Desktop Common/ADS/Adobe Desktop Service.app/Contents/MacOS/Adobe Desktop Service [Developer ID Application: Adobe Inc. (JQ525L2MZD)]
+  com.adobe.GC.Invoker-1.0.plist -> /Library/Application Support/Adobe/AdobeGCClient/agcinvokerutility [Developer ID Application: Adobe Inc. (JQ525L2MZD)]
+  com.adobe.ccxprocess.plist -> /Applications/Utilities/Adobe Creative Cloud Experience/CCXProcess/CCXProcess.app/Contents/MacOS/CCXProcess [Developer ID Application: Adobe Inc. (JQ525L2MZD)]
+  com.canon.usa.EWCPairingService.plist (no Program key; uses BundleProgram)
+  com.canon.usa.EWCService.plist (no Program key; uses BundleProgram)
+  com.google.keystone.agent.plist (no Program key; uses BundleProgram)
+  com.google.keystone.xpcservice.plist (no Program key; uses BundleProgram)
+  com.logi.optionsplus.plist -> /Library/Application Support/Logitech.localized/LogiOptionsPlus/logioptionsplus_agent.app/Contents/MacOS/logioptionsplus_agent [Developer ID Application: Logitech Inc. (QED4VVPZWA)]
+  com.logitech.LogiRightSight.Agent.plist -> /Library/Application Support/Logitech.localized/LogiRightSightForWebcams/LogiRightSight.app/Contents/MacOS/LogiRightSight [Developer ID Application: Logitech Inc. (QED4VVPZWA)]
+  com.malwarebytes.mbam.frontend.agent.plist -> /Library/Application Support/Malwarebytes/MBAM/Engine.bundle/Contents/PlugIns/FrontendAgent.app/Contents/MacOS/FrontendAgent [Developer ID Application: Malwarebytes Corporation (GVZRY6KDKR)]
+[CHECK] /Library/LaunchAgents/com.microsoft.OneDriveStandaloneUpdater.plist -> missing binary /Applications/OneDrive.app/Contents/StandaloneUpdater.app/Contents/MacOS/OneDriveStandaloneUpdater (leftover, safe to remove)
+[CHECK] /Library/LaunchAgents/com.microsoft.SyncReporter.plist -> missing binary /Applications/OneDrive.app/Contents/SyncReporter.app/Contents/MacOS/SyncReporter (leftover, safe to remove)
+  com.microsoft.update.agent.plist -> /Library/Application Support/Microsoft/MAU2.0/Microsoft AutoUpdate.app/Contents/MacOS/Microsoft Update Assistant.app/Contents/MacOS/Microsoft Update Assistant [Developer ID Application: Microsoft Corporation (UBF8T346G9)]
+  us.zoom.updater.login.check.plist -> /Applications/zoom.us.app/Contents/Library/LaunchAgents/ZoomUpdater.app/Contents/MacOS/ZoomUpdater [Developer ID Application: Zoom Video Communications, Inc. (BJ4HAAB9B3)]
+  us.zoom.updater.plist -> /Applications/zoom.us.app/Contents/Library/LaunchAgents/ZoomUpdater.app/Contents/MacOS/ZoomUpdater [Developer ID Application: Zoom Video Communications, Inc. (BJ4HAAB9B3)]
+  com.adobe.ARMDC.Communicator.plist -> /Library/PrivilegedHelperTools/com.adobe.ARMDC.Communicator [Developer ID Application: Adobe Inc. (JQ525L2MZD)]
+  com.adobe.ARMDC.SMJobBlessHelper.plist -> /Library/PrivilegedHelperTools/com.adobe.ARMDC.SMJobBlessHelper [Developer ID Application: Adobe Inc. (JQ525L2MZD)]
+  com.adobe.acc.installer.v2.plist -> /Library/PrivilegedHelperTools/com.adobe.acc.installer.v2 [Developer ID Application: Adobe Inc. (JQ525L2MZD)]
+  com.adobe.agsservice.plist -> /Library/Application Support/Adobe/AdobeGCClient/AGSService [Developer ID Application: Adobe Inc. (JQ525L2MZD)]
+[CHECK] /Library/LaunchDaemons/com.cloudflare.cloudflared.plist -> /opt/homebrew/bin/cloudflared (UNSIGNED / ad-hoc)
+  com.google.GoogleUpdater.wake.system.plist -> /Library/Application Support/Google/GoogleUpdater/Current/GoogleUpdater.app/Contents/MacOS/GoogleUpdater [Developer ID Application: Google LLC (EQHXZ8M8AV)]
+  com.google.keystone.daemon.plist (no Program key; uses BundleProgram)
+  com.logi.optionsplus.updater.plist -> /Library/Application Support/Logitech.localized/LogiOptionsPlus/logioptionsplus_agent.app/Contents/Frameworks/logioptionsplus_updater.app/Contents/MacOS/logioptionsplus_updater [Developer ID Application: Logitech Inc. (QED4VVPZWA)]
+  com.malwarebytes.mbam.rtprotection.daemon.plist -> /Library/Application Support/Malwarebytes/MBAM/Engine.bundle/Contents/PlugIns/RTProtectionDaemon.app/Contents/MacOS/RTProtectionDaemon [Developer ID Application: Malwarebytes Corporation (GVZRY6KDKR)]
+  com.malwarebytes.mbam.settings.daemon.plist -> /Library/Application Support/Malwarebytes/MBAM/Engine.bundle/Contents/PlugIns/SettingsDaemon.app/Contents/MacOS/SettingsDaemon [Developer ID Application: Malwarebytes Corporation (GVZRY6KDKR)]
+[CHECK] /Library/LaunchDaemons/com.microsoft.OneDriveStandaloneUpdaterDaemon.plist -> missing binary /Applications/OneDrive.app/Contents/StandaloneUpdaterDaemon.xpc/Contents/MacOS/StandaloneUpdaterDaemon (leftover, safe to remove)
+[CHECK] /Library/LaunchDaemons/com.microsoft.OneDriveUpdaterDaemon.plist -> missing binary /Applications/OneDrive.app/Contents/OneDriveUpdaterDaemon.xpc/Contents/MacOS/OneDriveUpdaterDaemon (leftover, safe to remove)
+  com.microsoft.autoupdate.helper.plist -> /Library/PrivilegedHelperTools/com.microsoft.autoupdate.helper [Developer ID Application: Microsoft Corporation (UBF8T346G9)]
+  us.zoom.ZoomDaemon.plist -> /Library/PrivilegedHelperTools/us.zoom.ZoomDaemon [Developer ID Application: Zoom Video Communications, Inc. (BJ4HAAB9B3)]
+  loaded: us.rebootmedia.digest
+  loaded: us.zoom.updater
+  loaded: us.rebootmedia.coo-digest
+  loaded: us.rebootmedia.decision-sync
+  loaded: us.rebootmedia.tripwires
+  loaded: us.rebootmedia.storm
+  loaded: us.rebootmedia.report-sender
+  loaded: com.microsoft.teams2.agent
+  loaded: io.siloh.morning-ios-check
+  loaded: com.kreid.overnight-runner
+  loaded: us.rebootmedia.site-analytics
+  loaded: com.malwarebytes.mbam.frontend.agent
+  loaded: us.rebootmedia.whitestone-fast-reply
+  loaded: com.ollama.ollama
+  loaded: com.kreid.drivesync
+  loaded: com.openssh.ssh-agent
+  loaded: com.microsoft.update.agent
+  loaded: com.anthropic.claudefordesktop.ShipIt
+  loaded: us.rebootmedia.seasonal-orders
+  loaded: us.rebootmedia.ad-call-reconcile
+  loaded: com.kreid.mcp.gdrive
+  loaded: com.microsoft.SyncReporter
+  loaded: us.rebootmedia.recs
+  loaded: com.adobe.CCLibrary
+  loaded: us.rebootmedia.credit-runout
+  loaded: com.kreid.mcp.notion
+  loaded: us.rebootmedia.weekly-report
+  loaded: com.rebootmedia.crm-worker
+  loaded: us.rebootmedia.whitestone-sold-upload
+  loaded: us.zoom.updater.login.check
+  loaded: us.rebootmedia.coo-watch
+  loaded: com.adobe.ARMDCHelper.cc24aef4a1b90ed56a725c38014c95072f92651fb65e1bf9c8e43c37a23d420d
+  loaded: us.rebootmedia.chiefs-weekly
+  loaded: com.logitech.LogiRightSight.Agent
+  loaded: us.rebootmedia.org-daily
+  loaded: webAI
+  loaded: us.rebootmedia.drain
+  loaded: com.microsoft.OneDriveStandaloneUpdater
+  loaded: us.rebootmedia.seasonal-research
+  loaded: us.rebootmedia.site-report
+  loaded: us.rebootmedia.change-scorer
+  loaded: us.rebootmedia.proposal-refresh
+  loaded: us.rebootmedia.research-due
+  loaded: us.rebootmedia.prospector
+  loaded: com.kreid.quota-refresh
+  loaded: us.rebootmedia.launch-budget
+  loaded: com.kreid.siloh-overnight
+  loaded: com.logi.cp-dev-mgr
+  loaded: us.rebootmedia.classify
+  loaded: us.rebootmedia.whitestone-recon
+-	78	com.apple.softwareupdated
+[CHECK] check loaded jobs above named softwareupdated/syslogd
+
+== 4. Login items, cron, shell startup files ==
+  login items: Fathom, Notion, Notion Calendar, Session, Google Drive, Wispr Flow, Claude, Vibe Island
+[ok] no user crontab
+[ok] shell startup files clean
+
+== 5. Files dropped in the last 7 days in hiding spots ==
+[CHECK] new executable: /Users/kendallreid/Library/Application Support/Notion/NativeMessagingHosts/notion-meeting-notes-host-7.42.3 (Developer ID Application: Notion Labs, Incorporated (LBQJ96FQ8D))
+[CHECK] new executable: /var/folders/gl/b8vblrts3p77dqyrw9267f3w0000gn/T/.com.readdle.SparkDesktop.Vd6Czw ()
+  new dotfile: /Users/kendallreid/.claude.json.backup
+  new dotfile: /Users/kendallreid/.zshrc
+  new dotfile: /Users/kendallreid/.zshrc.bak.1794278366
+  new dotfile: /Users/kendallreid/.claude.json
+  new dotfile: /Users/kendallreid/.bash_history
+
+== 6. Network: who is listening / talking out ==
+  listen: Adobe\x20 1422 127.0.0.1:15292
+  listen: Adobe\x20 1422 127.0.0.1:15393
+  listen: Adobe\x20 1422 127.0.0.1:16494
+  listen: Code\x20H 37831 127.0.0.1:57882
+  listen: Code\x20H 37833 127.0.0.1:21397
+  listen: Code\x20H 38710 127.0.0.1:58055
+  listen: ControlCe 741 *:5000
+  listen: ControlCe 741 *:7000
+  listen: Google 1243 [::1]:7679
+  listen: Ollama 1214 127.0.0.1:49199
+  listen: bun 12023 127.0.0.1:37701
+  listen: claude 35874 127.0.0.1:57470
+  listen: figma_age 1219 127.0.0.1:44950
+  listen: figma_age 1219 127.0.0.1:44960
+  listen: llama-ser 39084 127.0.0.1:11436
+  listen: node 1187 *:8001
+  listen: node 1199 *:8003
+  listen: ollama 1255 127.0.0.1:11434
+  listen: qdrant 2993 127.0.0.1:6333
+  listen: qdrant 2993 127.0.0.1:6334
+  listen: rapportd 693 *:55515
+  listen: webAI 2936 *:4972
+  listen: webAI 2936 127.0.0.1:11435
+  listen: webAI 2936 127.0.0.1:14200
+  listen: webAI 2936 127.0.0.1:8081
+  outbound by process:   16 Google
+  outbound by process:   15 claude
+  outbound by process:    7 2.1.322
+  outbound by process:    5 Granola
+  outbound by process:    5 Claude
+  outbound by process:    4 Wispr\x20
+  outbound by process:    3 rapportd
+  outbound by process:    2 Fathom
+  outbound by process:    1 webAI
+  outbound by process:    1 qdrant
+
+== 7. Browser extensions installed in the last 7 days ==
+[CHECK] new extension: /Users/kendallreid/Library/Application Support/Google/Chrome/Default/Extensions/fcoeoabgfenejglbffodgkkbkcdhcgfn
+[CHECK] new extension: /Users/kendallreid/Library/Application Support/Google/Chrome/Default/Extensions/fdgfkebogiimcoedlicjlajpkdmockpc
+[CHECK] new extension: /Users/kendallreid/Library/Application Support/Google/Chrome/Default/Extensions/hgmhmanijnjhaffoampdlllchpolkdnj
+[CHECK] new extension: /Users/kendallreid/Library/Application Support/Google/Chrome/Default/Extensions/kejbdjndbnbjgmefkgdddjlbokphdefk
+[CHECK] new extension: /Users/kendallreid/Library/Application Support/Google/Chrome/Default/Extensions/pejdijmoenmkgeppbflobdenhhabjlaj
+[CHECK] new extension: /Users/kendallreid/Library/Application Support/Google/Chrome/Profile 3/Extensions/Temp
+[CHECK] new extension: /Users/kendallreid/Library/Application Support/Google/Chrome/Profile 3/Extensions/fcoeoabgfenejglbffodgkkbkcdhcgfn
+[CHECK] new extension: /Users/kendallreid/Library/Application Support/Google/Chrome/Profile 3/Extensions/nhocmlminaplaendbabmoemehbpgdemn
+
+== 8. Platform protections ==
+  System Integrity Protection status: enabled.
+  Gatekeeper: assessments enabled
+  Firewall is enabled. (State = 1)
+  FileVault is On.
+
+== 9. Optional second opinion ==
+  installed: /Applications/Malwarebytes.app
+  Free tools: Objective-See KnockKnock (persistence) + LuLu (outbound firewall), Malwarebytes for Mac.
+
+== RESULT ==
+No known malware left. 17 item(s) to eyeball above.

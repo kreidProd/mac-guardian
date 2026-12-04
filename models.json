@@ -1,0 +1,67 @@
+{
+  "appName": "Mac Guardian",
+  "activeModel": "qwen3.8:27b",
+  "modelRoles": {
+    "security": "qwen3.8:27b",
+    "code": "qwen2.5-coder:32b",
+    "fast": "gemma3:12b"
+  },
+  "offlineModelGuide": [
+    {
+      "id": "qwen3",
+      "label": "Qwen 3 / 3.8 (14B–32B)",
+      "recommendedTag": "qwen3.8:27b",
+      "role": "Primary Security Auditor",
+      "bestFor": "Deep macOS security log forensics, LaunchAgent and network diff analysis, and structured advisories.",
+      "strengths": "High accuracy on file paths and process trees, low false-positive noise, strong instruction following.",
+      "ramFootprint": "14B ~9 GB · 27B–32B ~18–20 GB (ideal on 48 GB Mac)",
+      "researchFocus": "Compare Qwen3-32B and MoE Qwen3-30B-A3B checkpoints when online for faster idle scan throughput."
+    },
+    {
+      "id": "qwen2.5-coder",
+      "label": "Qwen 2.5 / 3 Coder (14B–32B)",
+      "recommendedTag": "qwen2.5-coder:32b",
+      "role": "Offline Code & Hardening",
+      "bestFor": "Writing zsh/Python audit rules, reviewing repo diffs, and patching security issues offline.",
+      "strengths": "Top open-weights code generation across TypeScript, Python, Rust, and shell scripts.",
+      "ramFootprint": "14B ~9 GB · 32B ~20 GB",
+      "researchFocus": "Check SWE-bench Verified open-weights leaders and Qwen3-Coder releases when online."
+    },
+    {
+      "id": "gemma",
+      "label": "Gemma 3 / 4 (4B–27B)",
+      "recommendedTag": "gemma3:12b",
+      "role": "Fast Triage & Daily Briefs",
+      "bestFor": "Instant plain-English scan summaries, quick posture checks, and snappy offline Q&A.",
+      "strengths": "High tokens/sec on Apple Silicon Metal, clean concise summaries, low memory overhead.",
+      "ramFootprint": "4B ~3 GB · 12B ~8 GB · 27B ~17 GB",
+      "researchFocus": "Track Gemma 4 12B/27B instruction tuning and Apple Silicon throughput benchmarks."
+    },
+    {
+      "id": "deepseek",
+      "label": "DeepSeek-R1 Distill (14B–32B)",
+      "recommendedTag": "deepseek-r1:32b",
+      "role": "Deep Incident Investigation",
+      "bestFor": "Step-by-step threat hunting on unfamiliar binaries, persistence plists, or outbound sockets.",
+      "strengths": "Explicit chain-of-thought reasoning trace before reaching a conclusion.",
+      "ramFootprint": "14B ~9 GB · 32B ~20 GB",
+      "researchFocus": "Evaluate newer reasoning-distilled 14B–32B models with tighter thinking token budgets."
+    },
+    {
+      "id": "llama",
+      "label": "Llama 3.3 / 4 Scout",
+      "recommendedTag": "llama3.3:latest",
+      "role": "General Team & Runbook Assistant",
+      "bestFor": "Drafting security SOPs, compliance notes, and general offline team knowledge queries.",
+      "strengths": "Broad ecosystem support and reliable long-context synthesis.",
+      "ramFootprint": "8B ~5 GB · 70B Q4 ~40 GB",
+      "researchFocus": "Monitor compact MoE releases that deliver 70B-tier reasoning under 24 GB RAM."
+    }
+  ],
+  "onlineResearchChecklist": [
+    "Check LiveBench & SWE-bench Verified for new 14B–32B open-weights models under 24 GB RAM.",
+    "Test Mixture-of-Experts (MoE) tags in Ollama for 3–4x faster background idle audits.",
+    "Run `ollama pull <tag>` while online so GGUF weights are cached locally before going offline.",
+    "Refresh macOS and package advisories (`softwareupdate -l` and `brew outdated`)."
+  ]
+}
