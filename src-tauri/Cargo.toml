@@ -1,0 +1,41 @@
+[workspace]
+
+[package]
+name = "macguardian"
+version = "1.0.0"
+description = "Mac Guardian — Native Rust Offline Cybersecurity SOC & Local Ollama Command Center"
+authors = ["Kendall Reid"]
+edition = "2021"
+
+[lib]
+name = "macguardian_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "macguardian"
+path = "src/main.rs"
+
+[[bin]]
+name = "mac-guardian-cli"
+path = "src/bin/mac_guardian_cli.rs"
+
+[[bin]]
+name = "local_api"
+path = "src/bin/local_api.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-notification = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+axum = "0.7"
+tower-http = { version = "0.6", features = ["cors", "fs"] }
+chrono = { version = "0.4", features = ["serde"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+dirs = "5"
+sha2 = "0.10"
+hex = "0.4"

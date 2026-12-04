@@ -100,6 +100,18 @@ else
 fi
 print -r -- "  macOS: $(sw_vers -productName) $(sw_vers -productVersion) ($(sw_vers -buildVersion))"
 
+hdr "11. Post-Quantum Cryptography (NSA Dec 2026 / CNSA 2.0)"
+if [[ -f ~/.ssh/config ]] && grep -q "mlkem768x25519-sha256" ~/.ssh/config; then
+  ok "SSH config pins hybrid post-quantum KEX (mlkem768x25519-sha256)"
+else
+  warn "SSH config missing post-quantum KexAlgorithms mlkem768x25519-sha256"
+fi
+if [[ -x /opt/homebrew/bin/openssl ]] && /opt/homebrew/bin/openssl list -signature-algorithms 2>/dev/null | grep -q "ML-DSA-87"; then
+  ok "OpenSSL 4.x supports NIST FIPS 203 ML-KEM & FIPS 204 ML-DSA-87"
+else
+  warn "OpenSSL 4.x with ML-DSA-87 not detected on Homebrew PATH"
+fi
+
 hdr "RESULT"
 if ((hits)); then print "${RED}$hits known-infection item(s) remain. Do not trust this Mac yet.${OFF}"
 elif ((warns)); then print "${YEL}No known malware left. $warns item(s) to eyeball above.${OFF}"
