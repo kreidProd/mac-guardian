@@ -1,0 +1,89 @@
+{
+  "datasetVersion": "2026.12.04",
+  "title": "Mac Guardian Ground-Truth Defensive Dataset (macOS + Linux + Network Zero-Trust + PQC)",
+  "philosophy": "Defenders must be right continuously; attackers only need one unmonitored gap. Combine deterministic ground-truth signatures, behavioral IOAs, post-quantum ML-DSA-87 evidence seals, and offline AI reasoning.",
+  "vendorFrameworks": [
+    {
+      "vendor": "CrowdStrike Falcon Model",
+      "pillar": "Behavioral Indicators of Attack (IOAs) & Host Network Containment",
+      "url": "https://www.crowdstrike.com/en-us/cybersecurity-101/threat-intelligence/indicators-of-attack-ioa/",
+      "macGuardianCheck": "Monitors parent-child process trees, shell/ClickFix execution chains, unsigned Mach-O launches, and provides 1-click Panic Network Containment."
+    },
+    {
+      "vendor": "Palo Alto Networks Zero Trust",
+      "pillar": "Never Trust, Always Verify & Assume Breach",
+      "url": "https://www.paloaltonetworks.com/cyberpedia/what-is-a-zero-trust-architecture",
+      "macGuardianCheck": "Maps every TCP/UDP socket directly to PID, binary path, and Apple/Developer ID code signature."
+    },
+    {
+      "vendor": "Cloudflare & Zscaler ZTNA",
+      "pillar": "Zero Attack Surface & Post-Quantum Hybrid TLS (X25519MLKEM768)",
+      "url": "https://www.zscaler.com/resources/security-terms-glossary/what-is-zero-trust-exchange",
+      "macGuardianCheck": "Flags wildcard *:port LAN listeners, keeps Ollama (:11434) loopback-only, and negotiates RFC 10024 X25519MLKEM768 on threat-feed syncs."
+    },
+    {
+      "vendor": "Rubrik Zero Trust Data Security",
+      "pillar": "Immutable Cryptographic Snapshots & ML-DSA-87 Signatures",
+      "url": "https://www.rubrik.com/content/dam/rubrik/en/resources/white-paper/rwp-recovering-fast-from-ransomware-attacks.pdf",
+      "macGuardianCheck": "Seals read-only 0444 SHA-256 baseline snapshots and Panic Incident vaults with FIPS 204 ML-DSA-87 signatures so malware cannot forge evidence."
+    },
+    {
+      "vendor": "Red Hat Enterprise Linux (SELinux & OpenSCAP)",
+      "pillar": "Mandatory Access Control (MAC) & Compliance-as-Code",
+      "url": "https://www.redhat.com/en/topics/linux/what-is-selinux",
+      "macGuardianCheck": "Audits macOS SIP/Gatekeeper/TCC plus Colima, Lima, and Docker Linux VM sockets, privileged mounts, and SELinux/AppArmor posture."
+    },
+    {
+      "vendor": "NSA CNSA 2.0 & NIST Post-Quantum (FIPS 203 / 204)",
+      "pillar": "Post-Quantum Key Exchange (ML-KEM) & Digital Signatures (ML-DSA)",
+      "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+      "macGuardianCheck": "Scans SSH keys, SSH KEX, Git signing, and OpenSSL 4.1.0 against the Dec 2026 NSA advisory weakening standalone 256-bit elliptic curves."
+    }
+  ],
+  "mitreBehavioralIoas": [
+    {
+      "id": "T1543.001",
+      "platform": "macOS",
+      "name": "Unsigned or Temp-Path LaunchAgent / Daemon",
+      "severity": "CRITICAL",
+      "url": "https://attack.mitre.org/matrices/enterprise/macos/",
+      "patterns": ["/tmp/", "/var/tmp/", "/Users/Shared/", "Unsigned / Ad-hoc"]
+    },
+    {
+      "id": "T1059.004",
+      "platform": "macOS + Linux",
+      "name": "Reverse Shell or ClickFix Stager Execution",
+      "severity": "CRITICAL",
+      "url": "https://attack.mitre.org/matrices/enterprise/linux/",
+      "patterns": ["bash -i", "/dev/tcp/", "nc -e", "socat ", "base64 -D", "base64 --decode", "curl -fsSL", "osascript -e"]
+    },
+    {
+      "id": "T1574.006",
+      "platform": "macOS + Linux",
+      "name": "Dynamic Linker Hijacking (DYLD / ld.so.preload)",
+      "severity": "CRITICAL",
+      "url": "https://attack.mitre.org/matrices/enterprise/linux/",
+      "patterns": ["DYLD_INSERT_LIBRARIES", "LD_PRELOAD", "/etc/ld.so.preload"]
+    },
+    {
+      "id": "T1610",
+      "platform": "Linux / Containers",
+      "name": "Exposed Container Daemon Socket or Host Root Mount",
+      "severity": "HIGH",
+      "url": "https://attack.mitre.org/matrices/enterprise/linux/",
+      "patterns": ["docker.sock", "0.0.0.0:2375", ":/host"]
+    }
+  ],
+  "suspiciousPorts": [4444, 1337, 31337, 5555, 6667, 9001, 9050, 2375],
+  "trustedLoopbackProcesses": [
+    "ollama",
+    "Ollama",
+    "Antigravity",
+    "language_server",
+    "Code Helper",
+    "Notion",
+    "figma_agent",
+    "macguardian",
+    "local_api"
+  ]
+}

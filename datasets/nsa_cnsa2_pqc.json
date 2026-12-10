@@ -1,0 +1,47 @@
+{
+  "datasetVersion": "2026.12.04",
+  "title": "NSA Dec 2026 PQC Advisory & CNSA 2.0 Cryptographic Ground-Truth Rules",
+  "sourceUrl": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+  "rules": [
+    {
+      "id": "CNSA2-KEM-01",
+      "category": "TLS & SSH Key Exchange",
+      "algorithm": "ML-KEM-768 / ML-KEM-1024 & X25519MLKEM768 (FIPS 203 / RFC 10024)",
+      "status": "QUANTUM_SAFE",
+      "plainEnglish": "Wraps network traffic in lattice math so attackers cannot record encrypted traffic today and crack it later.",
+      "reference": "https://www.rfc-editor.org/info/rfc10024/"
+    },
+    {
+      "id": "CNSA2-SIG-01",
+      "category": "Digital Signatures & Evidence Vaults",
+      "algorithm": "ML-DSA-44 / ML-DSA-65 / ML-DSA-87 (FIPS 204)",
+      "status": "QUANTUM_SAFE",
+      "plainEnglish": "Seals snapshots, software updates, and forensic logs with NIST post-quantum signatures that resist curve-breaking attacks.",
+      "reference": "https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards"
+    },
+    {
+      "id": "CNSA2-SSH-01",
+      "category": "OpenSSH Key Exchange & Host Auth",
+      "algorithm": "mlkem768x25519-sha256 & ssh-mldsa44-ed25519 (OpenSSH 10.5/10.6+)",
+      "status": "QUANTUM_SAFE",
+      "plainEnglish": "Protects SSH terminal logins using hybrid post-quantum session keys (10.5+) and hybrid ML-DSA + Ed25519 keys (10.6+).",
+      "reference": "https://www.openssh.org/releasenotes.html"
+    },
+    {
+      "id": "NSA-WARN-ECC256",
+      "category": "Legacy 256-bit Elliptic Curves",
+      "algorithm": "Standalone P-256 (prime256v1), Curve25519 / X25519-only, Ed25519-only",
+      "status": "MIGRATE_NOW",
+      "plainEnglish": "Flagged by the Dec 2, 2026 NSA advisory as weakened; pair with ML-KEM/ML-DSA hybrids or step up to P-384/RSA-3072+ as an interim bridge.",
+      "reference": "https://words.filippo.io/nsa-advisory/"
+    },
+    {
+      "id": "NSA-INTERIM-384",
+      "category": "Interim Classical Stopgaps",
+      "algorithm": "ECDSA P-384 (secp384r1) & RSA-3072 / RSA-4096",
+      "status": "INTERIM_STOPGAP",
+      "plainEnglish": "Acceptable short-term classical fallback where ML-DSA or ML-KEM is not yet supported by third-party vendors (e.g., Stripe, Supabase JWTs).",
+      "reference": "https://words.filippo.io/nsa-advisory/"
+    }
+  ]
+}
